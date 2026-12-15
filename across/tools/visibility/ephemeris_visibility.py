@@ -101,14 +101,15 @@ class EphemerisVisibility(Visibility):
 
             # Evaluate each roll constraint on the unconstrained times
             for constraint in roll_constraints:
-                roll_result = constraint(
-                    time=unconstrained_times, ephemeris=self.ephemeris, coordinate=self.coordinate
-                )
-                # Create a full array of False and set the indices of the unconstrained times
-                # to the roll result
-                full_roll_result = np.zeros(len(self.timestamp), dtype=np.bool_)
-                full_roll_result[unconstrained_windows] = roll_result
-                self.calculated_constraints[constraint.name] = full_roll_result
+                if len(unconstrained_times):
+                    roll_result = constraint(
+                        time=unconstrained_times, ephemeris=self.ephemeris, coordinate=self.coordinate
+                    )
+                    # Create a full array of False and set the indices of the unconstrained times
+                    # to the roll result
+                    full_roll_result = np.zeros(len(self.timestamp), dtype=np.bool_)
+                    full_roll_result[unconstrained_windows] = roll_result
+                    self.calculated_constraints[constraint.name] = full_roll_result
 
         # self.inconstraint is the logical or of all constraints
         # This works for both simple and composite constraints since they all
