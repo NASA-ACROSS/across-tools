@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/NASA-ACROSS/across-tools/compare/v1.7.0...v1.7.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **visibility:** check if any times are unconstrained before evaluating roll constraints ([#183](https://github.com/NASA-ACROSS/across-tools/issues/183)) ([8fcc8be](https://github.com/NASA-ACROSS/across-tools/commit/8fcc8bef5992f1a33f13195ef3f666e5f76d6b02))
+
 ## [1.7.0](https://github.com/NASA-ACROSS/across-tools/compare/v1.6.1...v1.7.0) (2026-12-04)
 
 
